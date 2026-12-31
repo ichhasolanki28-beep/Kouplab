@@ -1,0 +1,286 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Student Dashboard | KoupLab</title><link rel="stylesheet" href="/static/styles.css"><style>
+.dash{max-width:1120px;margin:34px auto;padding:0 18px}.dash-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.dash-head h1{margin:4px 0}.dash-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0}.metric,.panel{background:#fff;border:1px solid #e0ebe3;border-radius:16px;padding:18px;box-shadow:0 8px 24px #174d3208}.metric small{color:#687b70}.metric strong{display:block;font-size:27px;color:#176b49;margin-top:7px}.panel{margin:16px 0}.panel h2{font-size:19px;margin:0 0 14px}.bars{display:grid;gap:13px}.bar-row{display:grid;grid-template-columns:minmax(90px,170px) 1fr 55px;gap:10px;align-items:center;font-size:13px}.track{height:11px;background:#edf3ef;border-radius:20px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#18865a,#8bc9a4);border-radius:20px}.topic-list{display:grid;gap:10px}.topic{display:flex;justify-content:space-between;gap:12px;padding:11px 13px;background:#f6faf7;border-radius:10px}.history{width:100%;border-collapse:collapse;font-size:13px}.history th,.history td{text-align:left;padding:11px 8px;border-bottom:1px solid #edf1ee}.history th{color:#617267}.muted2{color:#6c7d72}.empty{padding:20px;text-align:center;background:#f6faf7;border-radius:12px;color:#637568}.logout{border:1px solid #cfe0d4;background:white;color:#176b49;border-radius:24px;padding:9px 15px;font-weight:700;cursor:pointer}.dash-error{color:#b42318}.goal-form,.goal-logs{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:12px 0}.goal-form label{display:grid;gap:5px;font-size:12px;color:#64766a}.goal-form input{width:110px;padding:9px;border:1px solid #cddfd2;border-radius:9px}.goal-logs button{cursor:pointer}.revision-row{padding:12px;background:#f6faf7;border-radius:10px}.revision-row p{margin:5px 0}.revision-row button,.practice-link{border:0;background:none;color:#176b49;font-weight:700;cursor:pointer;text-decoration:none}.@media(max-width:760px){.dash-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bar-row{grid-template-columns:95px 1fr 45px}.history{min-width:560px}.table-scroll{overflow:auto}}@media(max-width:420px){.dash-grid{gap:8px}.metric{padding:13px}.metric strong{font-size:22px}}
+#doubtCentre input,#doubtCentre textarea{width:100%;box-sizing:border-box;margin-top:6px;padding:11px;border:1px solid #d9e6dd;border-radius:10px;font:inherit}#doubtCentre .doubt-card{padding:14px;border:1px solid #e0ebe3;border-radius:12px;background:#fbfdfb}#doubtCentre .doubt-card p{white-space:pre-wrap;margin:8px 0}#doubtCentre .doubt-status{display:inline-block;padding:4px 9px;border-radius:20px;background:#edf5ef;font-size:12px;font-weight:700}#doubtCentre .doubt-answer{border-left:3px solid #18865a;padding:8px 12px;background:#f1f8f3;margin-top:10px}@media(max-width:600px){#doubtForm{grid-template-columns:1fr!important}#doubtForm label{grid-column:1!important}}\n</style><style>
+.insight-panel{border-color:#d7eade;background:linear-gradient(135deg,#fff,#f5fbf6)}.insight-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.insight-head h2{margin:5px 0}.insight-pill{background:#e5f4e9;color:#176b49;border-radius:30px;padding:8px 13px;font-size:12px;font-weight:800}.insight-score{display:flex;align-items:center;gap:18px;margin:16px 0;padding:16px;border-radius:14px;background:#eaf6ee}.insight-score strong{display:block;font-size:32px;color:#176b49}.insight-score small{font-size:11px;color:#587464}.insight-score p{margin:0;color:#315b43}.insight-columns{display:grid;grid-template-columns:1fr 1fr;gap:14px}.insight-columns h3{font-size:14px;margin:8px 0}.insight-note{font-size:11px;margin:14px 0 0}@media(max-width:620px){.insight-head{align-items:flex-start;flex-direction:column}.insight-columns{grid-template-columns:1fr}}
+</style><style>
+.recommendation-card{align-items:center;gap:14px}
+.recommendation-reason{display:inline-block;margin-top:5px;color:#668174;line-height:1.45}
+.recommendation-action{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.priority{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;padding:5px 8px;border-radius:20px;background:#eef4ef;color:#52685a}
+.priority-high{background:#fff0e9;color:#a64c28}.priority-medium{background:#fff7df;color:#8a6818}.priority-low{background:#eaf6ee;color:#28734b}
+@media(max-width:620px){.recommendation-card{align-items:flex-start;flex-direction:column}.recommendation-action{justify-content:flex-start}}
+</style><style>
+.achievement-panel{border-color:#dcebe0;background:linear-gradient(145deg,#fff,#f7fcf8)}
+.achievement-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.achievement-heading h2{margin:5px 0}.achievement-count{padding:8px 12px;border-radius:30px;background:#e8f5eb;color:#176b49;font-weight:800;font-size:12px;white-space:nowrap}
+.achievement-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0 18px}
+.achievement-card{padding:14px;border:1px solid #e2ece5;border-radius:13px;background:#fff;min-width:0}
+.achievement-card .achievement-icon{font-size:27px;display:block;margin-bottom:8px}
+.achievement-card b{display:block;color:#214b34;font-size:13px}.achievement-card small{display:block;color:#74877b;font-size:11px;line-height:1.45;margin-top:5px}
+.achievement-card.locked{background:#f8faf8;border-style:dashed;opacity:.82}.achievement-card.locked .achievement-icon{filter:grayscale(1)}
+.achievement-next-title{font-size:14px;margin:8px 0}
+@media(max-width:800px){.achievement-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.achievement-heading{align-items:flex-start;flex-direction:column}}
+</style>
+
+<style>
+/* KoupLab Phase 3.9 — Student Dashboard visual redesign.
+   Presentation-only layer: existing element IDs, scripts, APIs and learning features are preserved. */
+:root{scroll-behavior:smooth}
+body{margin:0!important;background:#f3f8f4!important;color:#183b2a!important}
+.site-header{position:fixed!important;inset:0 auto 0 0!important;width:238px!important;height:100vh!important;z-index:50!important;background:#fff!important;border-right:1px solid #e1ece4!important;box-shadow:8px 0 30px rgba(22,65,40,.035)!important}
+.site-header .container{width:100%!important;max-width:none!important;padding:25px 16px!important;box-sizing:border-box!important}
+.header-inner{display:flex!important;align-items:stretch!important;flex-direction:column!important;gap:38px!important}
+.brand{display:flex!important;align-items:center!important;gap:11px!important;padding:0 8px!important}
+.brand-mark{width:42px!important;height:42px!important;border-radius:14px!important;display:grid!important;place-items:center!important;background:#176b49!important;color:white!important;font-size:23px!important;font-weight:900!important}
+.brand small{display:block!important;font-size:10px!important;color:#809187!important;margin-top:3px!important}
+#mainNav{display:grid!important;gap:7px!important;width:100%!important}
+#mainNav a{display:flex!important;align-items:center!important;padding:12px 13px!important;border-radius:11px!important;color:#5e7567!important;text-decoration:none!important;font-size:13px!important;font-weight:700!important;transition:.2s!important}
+#mainNav a:hover,#mainNav a[href="/student/dashboard"]{background:#eaf6ee!important;color:#176b49!important}
+.dash{width:auto!important;max-width:1280px!important;margin:0 0 0 238px!important;padding:34px clamp(20px,3vw,48px) 70px!important}
+.dash-head{padding:25px 28px!important;margin-bottom:18px!important;border:1px solid #e2ece5!important;border-radius:20px!important;background:linear-gradient(120deg,#e6f5e9,#fff 72%)!important;box-shadow:0 10px 30px rgba(28,74,46,.045)!important}
+.dash-head h1{font-size:clamp(27px,3vw,38px)!important;letter-spacing:-1.2px!important;color:#153e2b!important;margin:8px 0!important}
+.dash-head p{margin:0!important}
+.eyebrow{font-size:10px!important;letter-spacing:1.25px!important;font-weight:800!important;color:#218052!important}
+.logout{border:1px solid #d6e6da!important;background:#fff!important;border-radius:10px!important;padding:10px 15px!important;color:#176b49!important;transition:.2s!important}
+.logout:hover{background:#eaf6ee!important}
+.dash-grid{gap:15px!important;margin:16px 0 20px!important}
+.metric,.panel{border:1px solid #e3ece5!important;border-radius:17px!important;background:#fff!important;box-shadow:0 8px 26px rgba(23,61,39,.045)!important}
+.metric{padding:19px 20px!important;position:relative!important;overflow:hidden!important}
+.metric:after{content:"";position:absolute;right:-18px;top:-24px;width:78px;height:78px;border-radius:50%;background:#eff8f1!important}
+.metric small{position:relative;z-index:1;color:#788b7e!important;font-weight:600!important}
+.metric strong{position:relative;z-index:1;font-size:29px!important;color:#176b49!important;letter-spacing:-.7px!important}
+.panel{padding:22px!important;margin:16px 0!important}
+.panel h2{font-size:19px!important;letter-spacing:-.35px!important;color:#1a432e!important}
+.panel h3{color:#355e45!important}
+.muted2{color:#7b8c81!important}
+.insight-panel{background:linear-gradient(135deg,#fff,#f4fbf5)!important;border-color:#dcebe0!important}
+.insight-score{background:#e8f5eb!important;border:1px solid #dcefe1!important}
+.insight-score strong{font-size:35px!important}
+.insight-pill,.achievement-count{background:#e3f4e8!important;color:#176b49!important}
+.topic{background:#f5faf6!important;border:1px solid #edf4ef!important;border-radius:11px!important}
+.revision-row{background:#f6faf7!important;border:1px solid #edf3ee!important}
+.track{height:10px!important;background:#edf3ef!important}
+.fill{background:linear-gradient(90deg,#168454,#8ac9a1)!important}
+.history th{font-size:11px!important;text-transform:uppercase!important;letter-spacing:.5px!important}
+.history td{color:#385b46!important}
+.empty{background:#f6faf7!important;border:1px dashed #dce9df!important}
+#dashError{margin:10px 0}
+@media(min-width:1100px){
+ .dash>section.panel:nth-of-type(4),.dash>section.panel:nth-of-type(5){min-width:0}
+}
+@media(max-width:850px){
+ .site-header{position:relative!important;width:auto!important;height:auto!important;inset:auto!important;border-right:0!important;border-bottom:1px solid #e1ece4!important}
+ .site-header .container{padding:12px 18px!important}
+ .header-inner{flex-direction:row!important;align-items:center!important;gap:12px!important}
+ #mainNav{display:flex!important;overflow-x:auto!important;gap:5px!important}
+ #mainNav a{white-space:nowrap!important;padding:9px 11px!important}
+ .dash{margin:0 auto!important;padding:22px 16px 55px!important}
+}
+@media(max-width:560px){
+ .header-inner{align-items:flex-start!important;flex-direction:column!important;gap:12px!important}
+ .dash-head{padding:20px!important}
+ .dash-grid{gap:9px!important}
+ .metric{padding:14px!important}
+ .metric strong{font-size:23px!important}
+ .panel{padding:16px!important}
+}
+</style>
+
+<style id="kouplab-student-premium-redesign">
+:root{--kl-ink:#142b20;--kl-muted:#718178;--kl-green:#147a50;--kl-deep:#0d5438;--kl-mint:#e8f5ed;--kl-line:#e3ece6;--kl-bg:#f5f8f6;--kl-card:#fff;--kl-shadow:0 12px 34px rgba(18,55,35,.065)}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{background:var(--kl-bg)!important;color:var(--kl-ink)!important;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important}
+.site-header{width:252px!important;background:#fff!important;border-right:1px solid var(--kl-line)!important;box-shadow:5px 0 28px rgba(20,55,35,.035)!important}
+.site-header .container{padding:25px 17px!important}
+.header-inner{gap:32px!important}
+.brand{padding:2px 8px!important}
+.brand-mark{width:44px!important;height:44px!important;border-radius:15px!important;background:linear-gradient(145deg,#15915d,#0d5438)!important;box-shadow:0 7px 16px #147a5030!important}
+.brand b{font-size:20px!important;letter-spacing:-.5px}
+.brand small{font-size:10px!important;letter-spacing:.04em}
+#mainNav{gap:5px!important}
+#mainNav a{position:relative;padding:11px 13px!important;border-radius:12px!important;font-size:13px!important;color:#65766b!important}
+#mainNav a:hover,#mainNav a[href="/student/dashboard"]{background:#eaf6ee!important;color:var(--kl-green)!important}
+#mainNav a[href="/student/dashboard"]:before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:5px;background:var(--kl-green)}
+.dash{max-width:none!important;margin:0 0 0 252px!important;padding:30px clamp(22px,3vw,52px) 76px!important;width:auto!important}
+.dash-head{position:relative;overflow:hidden;min-height:180px;padding:30px 34px!important;border:1px solid #dcebe1!important;border-radius:23px!important;background:linear-gradient(112deg,#e4f5e9 0%,#f3faf5 52%,#fff 100%)!important;box-shadow:var(--kl-shadow)!important}
+.dash-head:after{content:"";position:absolute;right:5%;top:-95px;width:300px;height:300px;border-radius:50%;border:1px solid #c7e3d0;box-shadow:0 0 0 25px #ffffff38,0 0 0 55px #ffffff26;pointer-events:none}
+.dash-head:before{content:"";position:absolute;right:12%;bottom:-60px;width:170px;height:170px;border-radius:50%;background:linear-gradient(145deg,#c9e9d3,#eaf7ee);opacity:.75;pointer-events:none}
+.dash-head>div,.dash-head .student-head-actions{position:relative;z-index:1}
+.dash-head h1{font-size:clamp(28px,3vw,40px)!important;letter-spacing:-1.4px!important;color:#123d29!important;margin:9px 0 7px!important}
+.dash-head p{font-size:14px!important;color:#63776a!important}
+.eyebrow{font-size:10px!important;letter-spacing:1.4px!important;font-weight:850!important;color:#188054!important}
+.student-head-actions{gap:10px!important}
+.notification-bell,.logout{border:1px solid #d7e7dc!important;background:#fff!important;border-radius:12px!important;color:#176b49!important;box-shadow:0 3px 10px #164d2e0a!important}
+.notification-bell{padding:10px 14px!important}
+.logout{padding:10px 15px!important;transition:transform .18s,box-shadow .18s,background .18s!important}
+.logout:hover{background:#edf8f0!important;transform:translateY(-1px);box-shadow:0 7px 18px #164d2e12!important}
+.dash-grid{gap:15px!important;margin:18px 0 22px!important}
+.metric,.panel{border:1px solid var(--kl-line)!important;border-radius:18px!important;background:var(--kl-card)!important;box-shadow:var(--kl-shadow)!important}
+.metric{position:relative;overflow:hidden;padding:20px 21px!important;transition:transform .2s,box-shadow .2s!important}
+.metric:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(18,55,35,.09)!important}
+.metric:after{content:"";position:absolute;right:-25px;top:-31px;width:105px;height:105px;border-radius:50%;background:linear-gradient(145deg,#eff9f2,#e5f4e9)!important}
+.metric small{position:relative;z-index:1;color:#718178!important;font-size:11px!important;font-weight:700!important}
+.metric strong{position:relative;z-index:1;font-size:30px!important;letter-spacing:-1px!important;color:var(--kl-green)!important;margin-top:9px!important}
+.panel{padding:23px!important;margin:17px 0!important}
+.panel h2{font-size:19px!important;letter-spacing:-.45px!important;color:#183e2b!important;margin-bottom:13px!important}
+.panel h3{font-size:14px!important;color:#315b42!important}
+.muted2{color:var(--kl-muted)!important}
+.insight-panel,.achievement-panel{background:linear-gradient(145deg,#fff,#f7fcf8)!important;border-color:#dcebe0!important}
+.insight-score{background:linear-gradient(115deg,#e7f6eb,#f2faf4)!important;border:1px solid #dcefe1!important;border-radius:16px!important}
+.insight-score strong{color:#147a50!important}
+.insight-pill,.achievement-count{background:#e5f5e9!important;color:#147a50!important}
+.topic,.revision-row,.planner-task,.doubt-card{background:#f8fbf9!important;border:1px solid #e7efe9!important;border-radius:13px!important}
+.track{height:9px!important;background:#edf3ef!important;border-radius:20px!important}
+.fill{background:linear-gradient(90deg,#147a50,#8bcaa2)!important}
+.history th{color:#728177!important;font-size:10px!important;letter-spacing:.7px!important}
+.history td{color:#365b44!important}
+.empty{background:#f8fbf9!important;border:1px dashed #d9e7dd!important;border-radius:13px!important}
+.achievement-card{border:1px solid #e3ece5!important;border-radius:14px!important;transition:transform .18s,box-shadow .18s!important}
+.achievement-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px #183e2b0d!important}
+#studyPlanner input,#studyPlanner textarea,#studyPlanner select,#doubtCentre input,#doubtCentre textarea{border:1px solid #dce8df!important;border-radius:11px!important;background:#fff!important;padding:12px!important;outline:none;transition:border-color .18s,box-shadow .18s}
+#studyPlanner input:focus,#studyPlanner textarea:focus,#studyPlanner select:focus,#doubtCentre input:focus,#doubtCentre textarea:focus{border-color:#73b68d!important;box-shadow:0 0 0 3px #147a5015!important}
+#plannerForm button,#doubtForm button{border:0!important;background:linear-gradient(135deg,#168455,#0e6241)!important;color:#fff!important;border-radius:11px!important;padding:12px 18px!important;box-shadow:0 6px 14px #147a5024!important}
+.notification-item{padding:15px 0!important}
+.notification-item button{border-radius:9px!important}
+.table-scroll{border:1px solid #e7eee9;border-radius:12px}
+.history{background:#fff}
+.history th,.history td{padding:13px 12px!important}
+#performanceReport .report-bar{background:#edf3ef!important}
+#performanceReport .report-bar span{background:linear-gradient(90deg,#147a50,#8bcaa2)!important}
+@media(min-width:1200px){.dash{padding-left:clamp(34px,4vw,66px)!important;padding-right:clamp(34px,4vw,66px)!important}.dash-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:850px){.site-header{position:sticky!important;top:0!important;width:100%!important;height:auto!important;inset:auto!important;border-right:0!important;border-bottom:1px solid var(--kl-line)!important;box-shadow:0 5px 18px #183e2b0a!important}.site-header .container{padding:10px 16px!important}.header-inner{flex-direction:row!important;align-items:center!important;gap:14px!important}.brand{flex:none!important}.brand-mark{width:38px!important;height:38px!important}.brand b{font-size:17px!important}#mainNav{display:flex!important;gap:5px!important;overflow-x:auto!important;scrollbar-width:none!important;padding:2px 0!important}#mainNav::-webkit-scrollbar{display:none}#mainNav a{white-space:nowrap!important;padding:9px 11px!important;font-size:12px!important}.dash{margin:0 auto!important;padding:22px 18px 55px!important}}
+@media(max-width:620px){.header-inner{align-items:flex-start!important;flex-direction:column!important;gap:8px!important}.site-header .container{padding:10px 14px!important}.brand{padding:0 3px!important}#mainNav{width:100%!important}.dash{padding:15px 12px 42px!important}.dash-head{min-height:155px;padding:22px 19px!important;border-radius:18px!important}.dash-head:after{right:-100px;opacity:.65}.dash-head h1{font-size:29px!important}.dash-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}.metric{padding:15px!important;border-radius:14px!important}.metric strong{font-size:24px!important}.panel{padding:17px!important;margin:12px 0!important;border-radius:15px!important}.achievement-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.achievement-heading{align-items:flex-start!important;flex-direction:column!important}.student-head-actions{flex-wrap:wrap}.bar-row{grid-template-columns:90px 1fr 42px!important;gap:7px!important}.table-scroll{overflow-x:auto}.history{min-width:540px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+
+<style id="kouplab-visual-learning-experience">
+.learning-hub{margin:0 0 22px;padding:25px;border:1px solid #dcebe1;border-radius:22px;background:linear-gradient(135deg,#fff 0%,#f5fbf6 100%);box-shadow:0 12px 34px rgba(18,55,35,.055)}
+.learning-hub-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:18px}
+.learning-hub-head h2{margin:7px 0 5px;color:#153e2b;font-size:23px;letter-spacing:-.6px}
+.learning-hub-head p{margin:0;color:#718178;font-size:13px}
+.learning-all{white-space:nowrap;text-decoration:none;color:#147a50;font-size:12px;font-weight:800;padding:10px 13px;border:1px solid #d5e8da;border-radius:11px;background:#fff}
+.learning-path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.learning-card{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:172px;padding:17px;border:1px solid #e1ece4;border-radius:16px;background:#fff;text-decoration:none;color:#183b2a;transition:transform .2s,box-shadow .2s,border-color .2s}
+.learning-card:hover{transform:translateY(-3px);box-shadow:0 13px 25px #174d3212;border-color:#b9d9c3}
+.learning-card:after{content:"";position:absolute;width:105px;height:105px;right:-35px;top:-37px;border-radius:50%;background:var(--subject-tint);opacity:.9}
+.learning-card-top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+.learning-symbol{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;background:var(--subject-tint);color:var(--subject-color);font-size:22px;font-weight:800}
+.learning-arrow{color:#92a69a;font-size:18px}
+.learning-card h3{position:relative;z-index:1;margin:15px 0 5px;font-size:16px;color:#1b442e}
+.learning-card p{position:relative;z-index:1;margin:0;color:#7a8b80;font-size:11px}
+.learning-card-foot{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:14px;color:var(--subject-color);font-size:11px;font-weight:800}
+.learning-card-foot span:last-child{font-size:10px;color:#849389;font-weight:650}
+.learning-loading,.learning-empty{grid-column:1/-1;padding:22px;text-align:center;border:1px dashed #dce9df;border-radius:13px;color:#77877d;font-size:13px;background:#fbfdfb}
+.learning-spinner{display:inline-block;width:13px;height:13px;margin-right:8px;border:2px solid #d8e9dd;border-top-color:#147a50;border-radius:50%;vertical-align:-2px;animation:klspin .8s linear infinite}
+@keyframes klspin{to{transform:rotate(360deg)}}
+.learning-steps{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,36px);margin-top:19px;padding:15px 10px 2px;border-top:1px solid #eaf1eb}
+.learning-steps>div{display:grid;grid-template-columns:28px auto;column-gap:9px;align-items:center}
+.step-number{grid-row:span 2;width:27px;height:27px;display:grid;place-items:center;border-radius:9px;background:#e8f5ed;color:#147a50;font-size:9px;font-weight:900}
+.learning-steps b{font-size:11px;color:#315b42}.learning-steps small{font-size:10px;color:#8a998f}.step-arrow{color:#b0c5b6}
+@media(max-width:760px){.learning-path{grid-template-columns:repeat(2,minmax(0,1fr))}.learning-hub-head{align-items:flex-start;flex-direction:column}}
+@media(max-width:480px){.learning-hub{padding:17px;border-radius:17px}.learning-path{grid-template-columns:1fr}.learning-card{min-height:145px}.learning-steps{align-items:flex-start;flex-direction:column;gap:10px}.step-arrow{display:none}.learning-steps>div{grid-template-columns:27px auto}}
+</style>
+</head><body><header class="site-header"><div class="container header-inner"><a class="brand" href="/"><span class="brand-mark">K</span><span><b>KoupLab</b><small>Learn · Practice · Succeed</small></span></a><nav id="mainNav"><a href="/">Home</a><a href="/study">Study</a><a href="/tests">Free Tests</a><a href="/syllabus-tracker">Syllabus Tracker</a><a href="/student/dashboard">My Dashboard</a><a href="/static/exam-readiness.html">Exam Readiness</a></nav></div></header><main class="dash">
+<section class="learning-hub" aria-labelledby="learningHubTitle">
+ <div class="learning-hub-head"><div><span class="eyebrow">YOUR LEARNING SPACE</span><h2 id="learningHubTitle">Choose your learning path</h2><p>Explore subjects, build concepts and move towards your exam goals.</p></div><a href="/study" class="learning-all">Explore study materials <span aria-hidden="true">→</span></a></div>
+ <div class="learning-path" id="learningPath"><div class="learning-loading"><span class="learning-spinner"></span> Preparing your learning paths…</div></div>
+ <div class="learning-steps"><div><span class="step-number">01</span><b>Learn concepts</b><small>Study clear topic notes</small></div><span class="step-arrow">→</span><div><span class="step-number">02</span><b>Practise questions</b><small>Strengthen understanding</small></div><span class="step-arrow">→</span><div><span class="step-number">03</span><b>Track progress</b><small>Improve with every test</small></div></div>
+</section><div class="dash-head"><div><span class="eyebrow">YOUR LEARNING SPACE</span><h1>Welcome, <span id="studentName">Student</span></h1><p class="muted2">Your real test performance and learning progress.</p></div><div class="student-head-actions"><button class="notification-bell" id="notificationBell" type="button" aria-label="Notifications">♢ <span id="notificationUnread">0</span></button><button class="logout" id="logoutBtn">Log out</button></div></div><p id="dashError" class="dash-error" role="alert"></p>
+<section class="panel notification-panel" id="notificationCentre">
+ <div class="achievement-heading"><div><span class="eyebrow">STAY IN THE LOOP</span><h2>Notifications</h2><p class="muted2">Doubt answers, study reminders, achievements and announcements.</p></div><button class="logout" id="markAllNotificationsRead" type="button">Mark all read</button></div>
+ <div id="studentNotifications" class="notification-list"><div class="empty">Loading notifications…</div></div>
+</section><section class="panel insight-panel"><div class="insight-head"><div><span class="eyebrow">YOUR LEARNING INSIGHTS</span><h2>Your learning insights</h2><p class="muted2">A clear view of progress from your completed tests.</p></div><span class="insight-pill" id="insightLevel">Calculating…</span></div><div class="insight-score"><div><strong id="readinessIndicator">—</strong><small>Progress indicator</small></div><p id="insightMessage">Loading your learning insights…</p></div><div class="insight-columns"><div><h3>Strength areas</h3><div id="strengthAreas" class="topic-list"><div class="empty">Loading…</div></div></div><div><h3>Focus areas</h3><div id="focusAreas" class="topic-list"><div class="empty">Loading…</div></div></div></div><p class="muted2 insight-note" id="insightBasis"></p></section><section class="dash-grid"><article class="metric"><small>Completed tests</small><strong id="totalTests">0</strong></article><article class="metric"><small>Average score</small><strong id="average">0%</strong></article><article class="metric"><small>Best score</small><strong id="best">0%</strong></article><article class="metric"><small>Correct answers</small><strong id="correct">0</strong></article></section><section class="dash-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))"><article class="metric"><small>Current study streak</small><strong id="studyStreak">0 days</strong><small id="activeDays">0 active days this week</small></article><article class="metric"><small>Today's study progress</small><strong id="goalProgress">0 / 30 min</strong><small id="goalSummary">Set a daily goal below</small></article></section>
+<section class="panel"><h2>Daily Study Goals</h2><p class="muted2">Set today's targets and log your learning activity as you complete it.</p><form id="goalForm" class="goal-form"><label>Study minutes <input id="goalMinutes" type="number" min="5" max="600" value="30"></label><label>Practice questions <input id="goalQuestions" type="number" min="1" max="500" value="20"></label><label>Lessons <input id="goalLessons" type="number" min="1" max="30" value="1"></label><button class="logout" type="submit">Save today's goals</button></form><div class="goal-logs"><button class="logout" data-log="study_minutes">+ 15 study minutes</button><button class="logout" data-log="questions">+ 10 questions</button><button class="logout" data-log="lessons">+ 1 lesson</button></div><div id="goalBars" class="bars"></div></section>
+<section class="panel achievement-panel"><div class="achievement-heading"><div><span class="eyebrow">YOUR ACHIEVEMENTS</span><h2>Achievements &amp; Milestones</h2><p class="muted2">Celebrate your learning progress, one milestone at a time.</p></div><span class="achievement-count" id="achievementCount">Loading…</span></div><h3>Earned badges</h3><div id="earnedAchievements" class="achievement-grid"><div class="empty">Loading achievements…</div></div><h3 class="achievement-next-title">Your next milestones</h3><div id="upcomingAchievements" class="achievement-grid"><div class="empty">Loading milestones…</div></div></section>
+<section class="panel"><h2>Revision Centre</h2><p class="muted2">Incorrect questions from completed tests and your bookmarked questions appear here for revision.</p><div id="revisionList" class="topic-list"><div class="empty">Loading revision items…</div></div></section>
+<section class="panel"><h2>Smart Practice Suggestions</h2><p class="muted2">Suggestions prioritize tests you have not attempted or where your previous score was lower.</p><div id="smartPractice" class="topic-list"><div class="empty">Loading practice suggestions…</div></div></section>
+<section class="panel"><h2>Subject-wise performance</h2><div id="subjectBars" class="bars"><div class="empty">Loading performance...</div></div></section><section class="panel"><h2>Topics to revisit</h2><p class="muted2">Topics below are ranked by your average score in completed tests. Take more topic-specific tests for a more useful picture.</p><div id="weakTopics" class="topic-list"><div class="empty">Loading topics...</div></div></section><section class="panel"><h2>Recent test progress</h2><div id="recentBars" class="bars"><div class="empty">Loading recent tests...</div></div></section><section class="panel"><h2>Recent test history</h2><div class="table-scroll"><table class="history"><thead><tr><th>Test</th><th>Subject</th><th>Score</th><th>Date</th></tr></thead><tbody id="historyRows"><tr><td colspan="4">Loading...</td></tr></tbody></table></div></section>
+
+
+<section class="panel" id="performanceReport">
+ <div class="achievement-heading"><div><span class="eyebrow">YOUR PERFORMANCE</span><h2>Performance Reports</h2><p class="muted2">Review your completed tests, accuracy and subject-wise progress.</p></div><button type="button" class="logout" id="downloadPerformanceReport">Print / Save PDF</button></div>
+ <div class="dash-grid" style="grid-template-columns:repeat(4,minmax(0,1fr));margin:14px 0">
+  <article class="metric"><small>Completed tests</small><strong id="reportTests">0</strong></article>
+  <article class="metric"><small>Average score</small><strong id="reportAverage">0%</strong></article>
+  <article class="metric"><small>Best score</small><strong id="reportBest">0%</strong></article>
+  <article class="metric"><small>Question accuracy</small><strong id="reportAccuracy">0%</strong></article>
+ </div>
+ <div class="dash-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+  <article class="panel"><h3>Subject-wise performance</h3><div id="reportSubjects"><div class="empty">Loading report…</div></div></article>
+  <article class="panel"><h3>Topics needing more practice</h3><div id="reportTopics"><div class="empty">Loading report…</div></div></article>
+ </div>
+ <article class="panel" style="margin-top:16px"><h3>Recent test history</h3><div id="reportRecent"><div class="empty">Loading report…</div></div></article>
+ <p class="muted2" id="reportNote">Reports are based on completed tests recorded in KoupLab. They describe past performance and do not predict exam results.</p>
+</section>
+
+<section class="panel" id="studyPlanner">
+ <div class="achievement-heading"><div><span class="eyebrow">PLAN YOUR LEARNING</span><h2>Personal Study Planner</h2><p class="muted2">Organise your study sessions and track what you complete.</p></div></div>
+ <div class="dash-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0">
+  <article class="metric"><small>This week's tasks</small><strong id="plannerTotal">0</strong></article>
+  <article class="metric"><small>Completed</small><strong id="plannerCompleted">0</strong></article>
+  <article class="metric"><small>Pending</small><strong id="plannerPending">0</strong></article>
+ </div>
+ <form id="plannerForm" class="goal-form" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+  <label>Subject <input id="plannerSubject" required maxlength="100" placeholder="e.g. Mathematics"></label>
+  <label>Topic <input id="plannerTopic" maxlength="150" placeholder="e.g. Percentage"></label>
+  <label style="grid-column:1/-1">Study task <input id="plannerTask" required minlength="3" maxlength="250" placeholder="e.g. Revise percentage shortcuts"></label>
+  <label>Study date <input id="plannerDate" type="date" required></label>
+  <label>Study time <input id="plannerTime" type="time"></label>
+  <label>Priority <select id="plannerPriority"><option>Medium</option><option>High</option><option>Low</option></select></label>
+  <label style="grid-column:1/-1">Notes (optional) <textarea id="plannerNotes" rows="2" maxlength="1000" placeholder="What do you want to cover?"></textarea></label>
+  <button class="logout" type="submit">Add to study plan</button>
+ </form>
+ <p id="plannerMessage" class="muted2" role="status"></p>
+ <h3>Your study schedule</h3><div id="plannerTasks" class="topic-list"><div class="empty">Loading your plan…</div></div>
+</section>
+
+<section class="panel" id="doubtCentre">
+ <div class="achievement-heading"><div><span class="eyebrow">STUDENT SUPPORT</span><h2>Doubt-Solving Centre</h2><p class="muted2">Ask a question and track the teacher/admin response.</p></div></div>
+ <form id="doubtForm" class="goal-form" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+  <label>Subject <input id="doubtSubject" required maxlength="100" placeholder="e.g. Mathematics"></label>
+  <label>Topic <input id="doubtTopic" maxlength="150" placeholder="e.g. Percentage"></label>
+  <label style="grid-column:1/-1">Your question <textarea id="doubtQuestion" required minlength="10" maxlength="3000" rows="4" placeholder="Explain what you need help with…"></textarea></label>
+  <label style="grid-column:1/-1">Question image (optional, JPG/PNG/WEBP, max 5 MB) <input id="doubtImage" type="file" accept="image/jpeg,image/png,image/webp"></label>
+  <button class="logout" type="submit">Submit doubt</button>
+ </form>
+ <p id="doubtMessage" class="muted2" role="status"></p>
+ <h3>Your submitted doubts</h3><div id="studentDoubts" class="topic-list"><div class="empty">Loading doubts…</div></div>
+</section>
+<p class="muted2" style="font-size:12px">Analytics include completed tests taken while logged in. Older anonymous attempts are not included.</p></main><script src="/static/student-dashboard.js"></script></body></html>
+
+<style>
+#studyPlanner input,#studyPlanner textarea,#studyPlanner select{width:100%;box-sizing:border-box;margin-top:6px;padding:11px;border:1px solid #d9e6dd;border-radius:10px;font:inherit;background:#fff}
+#studyPlanner .planner-task{padding:14px;border:1px solid #e0ebe3;border-radius:12px;background:#fbfdfb;margin:9px 0}
+#studyPlanner .planner-task p{margin:6px 0;white-space:pre-wrap}
+#studyPlanner .planner-meta{display:flex;gap:8px;flex-wrap:wrap;color:#64766a;font-size:12px;margin:7px 0}
+#studyPlanner .planner-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#studyPlanner .planner-actions button{border:1px solid #cbded0;border-radius:9px;padding:7px 11px;background:#fff;cursor:pointer;font:inherit}
+#studyPlanner .planner-priority{font-weight:700}
+#studyPlanner .planner-priority.High{color:#b45309}#studyPlanner .planner-priority.Low{color:#387b55}
+@media(max-width:600px){#plannerForm{grid-template-columns:1fr!important}#plannerForm label{grid-column:1!important}}
+</style>
+
+<style>
+.student-head-actions{display:flex;align-items:center;gap:10px}
+.notification-bell{border:1px solid #d8e8dd;background:#fff;border-radius:12px;padding:9px 13px;color:#176b49;font-size:19px;cursor:pointer}
+.notification-bell span{font-size:12px;font-weight:800;background:#e8f5ec;border-radius:20px;padding:3px 7px;vertical-align:middle}
+.notification-panel{margin-bottom:18px}
+.notification-item{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid #edf2ee}
+.notification-item:last-child{border-bottom:0}
+.notification-dot{width:9px;height:9px;border-radius:50%;background:#1a9a5b;margin-top:7px;flex:none}
+.notification-item.read .notification-dot{background:#d5dfd8}
+.notification-item h3{font-size:14px;margin:0 0 4px}.notification-item p{margin:0;color:#65776b;font-size:13px;white-space:pre-wrap}
+.notification-item small{display:block;color:#91a095;margin-top:5px;font-size:11px}
+.notification-item button{margin-left:auto;flex:none;border:1px solid #d9e6dd;background:#fff;border-radius:8px;padding:6px 9px;cursor:pointer}
+@media(max-width:600px){.student-head-actions{align-items:flex-start}.notification-panel .achievement-heading{align-items:flex-start;flex-direction:column}}
+</style>
+
+<style>
+#performanceReport .report-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #e8efe9}
+#performanceReport .report-row:last-child{border-bottom:0}
+#performanceReport .report-bar{height:8px;background:#e9f0eb;border-radius:8px;overflow:hidden;margin-top:6px}
+#performanceReport .report-bar span{display:block;height:100%;background:#55a878;border-radius:8px}
+#performanceReport .report-score{font-weight:700;white-space:nowrap}
+@media(max-width:650px){#performanceReport .dash-grid{grid-template-columns:1fr 1fr!important}#performanceReport .achievement-heading{align-items:flex-start;flex-direction:column}}
+</style>

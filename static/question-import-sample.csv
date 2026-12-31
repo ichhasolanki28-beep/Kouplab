@@ -1,0 +1,4 @@
+﻿question_text,option_a,option_b,option_c,option_d,correct_option,explanation,sort_order
+Which component is known as the brain of a computer?,CPU,Monitor,Keyboard,Mouse,A,The CPU processes instructions and controls computer operations.,1
+Which memory is volatile?,ROM,RAM,Hard Disk,DVD,B,RAM temporarily stores data while the computer is running.,2
+What does URL stand for?,Uniform Resource Locator,Universal Record Link,Unified Resource Line,User Reference Location,A,URL means Uniform Resource Locator.,3

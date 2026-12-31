@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Dashboard | KoupLab</title><link rel="stylesheet" href="/static/styles.css">
+<style>
+.admin-top{padding:30px 0;background:#eff8f2}.admin-wrap{padding:24px 0 60px}
+.admin-actions{display:flex;gap:10px;align-items:center}.admin-actions button,.btn{border:1px solid #d7e3da;background:white;border-radius:8px;padding:9px 13px;cursor:pointer}
+.manage-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin:20px 0}
+.panel{background:#fff;border:1px solid #e1eae4;border-radius:14px;padding:18px;min-width:0}
+.panel h2{font-size:20px;margin:0 0 14px}.field{display:grid;gap:5px;margin:10px 0}.field label{font-size:13px;font-weight:700;color:#40564a}
+.field input,.field textarea,.field select{width:100%;padding:10px;border:1px solid #ccd9d0;border-radius:8px;font:inherit;box-sizing:border-box}
+.field textarea{min-height:65px}.primary{background:#176b49!important;color:#fff!important;border-color:#176b49!important}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.list{display:grid;gap:9px;margin-top:15px}
+.item{border:1px solid #e5ece7;border-radius:9px;padding:11px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.item small{display:block;color:#718078;margin-top:3px}.item-actions{display:flex;gap:5px;flex-shrink:0}.item-actions button{padding:6px 8px;border:1px solid #d7e3da;background:white;border-radius:7px;cursor:pointer}
+.danger{color:#b42318}.notice{padding:11px 13px;border-radius:9px;background:#f1f7f3;margin:12px 0}.muted{color:#718078}
+@media(max-width:600px){.form-row{grid-template-columns:1fr}.item{flex-direction:column}.item-actions{width:100%}}
+</style>
+<style>
+/* KoupLab Admin Experience — visual layer only; existing forms and APIs remain intact. */
+:root{scroll-behavior:smooth}
+body{background:#f5f8f6;color:#18372a}
+.site-header{background:rgba(255,255,255,.94)!important;border-bottom:1px solid #e5eee8!important;box-shadow:0 5px 24px rgba(20,65,42,.04)}
+.admin-top{padding:42px 0 36px!important;background:radial-gradient(circle at 85% 10%,#d9f0df 0,transparent 28%),linear-gradient(120deg,#eaf6ed,#f7fbf7 65%,#edf7f0)!important;border-bottom:1px solid #e2eee5}
+.admin-hero-inner{display:flex;justify-content:space-between;align-items:center;gap:24px}
+.admin-top h1{font-size:clamp(30px,4vw,43px);letter-spacing:-1.5px;margin:10px 0 8px;color:#123d2a}
+.admin-top p{font-size:15px;margin:0}
+.admin-wave{color:#15965b;font-size:.7em}
+.admin-hero-side{display:grid;grid-template-columns:10px auto;align-items:center;gap:7px 9px;background:#fff;border:1px solid #dcebe0;border-radius:16px;padding:14px 17px;box-shadow:0 10px 28px #1d57300b;font-size:13px;font-weight:700;color:#286244}
+.admin-hero-side small{grid-column:2;color:#829187;font-weight:500}
+.admin-live-dot{width:9px;height:9px;border-radius:50%;background:#25ad68;box-shadow:0 0 0 4px #e1f5e8}
+.admin-wrap{padding-top:20px!important;max-width:1240px}
+.admin-nav{position:sticky;top:8px;z-index:20;display:flex;gap:6px;align-items:center;overflow-x:auto;padding:8px;margin:0 0 18px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border:1px solid #e3ece6;border-radius:14px;box-shadow:0 8px 24px #18372a0a}
+.admin-nav a{white-space:nowrap;text-decoration:none;color:#557063;font-size:13px;font-weight:700;padding:10px 13px;border-radius:9px;transition:.2s}
+.admin-nav a:hover,.admin-nav a.active{background:#eaf6ee;color:#176b49}
+#message{border:1px solid #dcebe0!important;border-radius:12px!important;background:#fff!important;color:#315b43;box-shadow:0 4px 14px #1b54300a}
+.admin-overview{margin:20px 0 26px}
+.admin-section-heading{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:15px}
+.admin-section-heading h2{font-size:24px;margin:5px 0;color:#193e2b;letter-spacing:-.6px}
+.admin-section-heading p{margin:0;color:#7b8c81;font-size:13px}
+.admin-view-site{padding:10px 14px;border:1px solid #d6e7db;border-radius:10px;color:#176b49;text-decoration:none;font-size:13px;font-weight:700;background:#fff}
+.admin-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.admin-stat{display:flex;align-items:center;gap:14px;padding:18px;background:#fff;border:1px solid #e2ece5;border-radius:15px;box-shadow:0 7px 22px #18372a08;transition:transform .2s,box-shadow .2s}
+.admin-stat:hover{transform:translateY(-3px);box-shadow:0 13px 28px #18372a12}
+.admin-stat-icon{display:grid;place-items:center;width:45px;height:45px;flex:none;border-radius:13px;background:#eaf6ee;color:#176b49;font-size:22px}
+.admin-stat small,.admin-stat em{display:block;color:#829187;font-size:11px;font-style:normal}
+.admin-stat strong{display:block;color:#173d2a;font-size:27px;line-height:1.2;margin:2px 0}
+.admin-quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.admin-quick-grid a{display:grid;grid-template-columns:36px 1fr;align-items:center;column-gap:10px;padding:13px;background:linear-gradient(135deg,#fff,#fafffb);border:1px solid #e1ece4;border-radius:13px;text-decoration:none;transition:.2s}
+.admin-quick-grid a:hover{border-color:#a9cfb5;transform:translateY(-2px);box-shadow:0 9px 22px #18372a0d}
+.admin-quick-grid a>span{grid-row:span 2;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#eaf6ee;color:#176b49;font-size:20px}
+.admin-quick-grid b{font-size:12px;color:#244c35}.admin-quick-grid small{font-size:10px;color:#829187;margin-top:2px}
+.panel{border:1px solid #e2ebe5!important;border-radius:16px!important;box-shadow:0 7px 24px rgba(22,61,39,.045);padding:21px!important;transition:box-shadow .2s}
+.panel h2{font-size:20px!important;color:#1a422e!important;letter-spacing:-.35px}
+.panel h3{color:#244c35}
+.manage-grid{gap:15px!important;margin-top:16px!important}
+.item{border:1px solid #e8efea!important;border-radius:11px!important;background:#fcfefc;transition:background .18s,border-color .18s}
+.item:hover{background:#f6fbf7;border-color:#c9dfd0!important}
+.item-actions button{transition:.18s}.item-actions button:hover{background:#eaf6ee;border-color:#b8d7c1}
+.field input,.field textarea,.field select{border-color:#d7e3da!important;border-radius:9px!important;background:#fff;transition:border-color .2s,box-shadow .2s}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:#69a981!important;box-shadow:0 0 0 3px #e7f4eb}
+.btn{border-radius:9px!important;font-weight:700;transition:transform .18s,box-shadow .18s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 5px 12px #18372a12}
+.primary{background:linear-gradient(135deg,#19764f,#125c3d)!important;border-color:#176b49!important}
+.content-panel{border:1px solid #e4eee7!important;border-radius:13px!important;background:#f9fcfa!important}
+.admin-section{scroll-margin-top:82px}
+#contentStructure{scroll-margin-top:82px}
+@media(max-width:850px){.admin-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.admin-hero-inner{align-items:flex-start;flex-direction:column}.admin-hero-side{display:none}.admin-section-heading{align-items:flex-start;flex-direction:column}.admin-stat{padding:13px;gap:9px}.admin-stat-icon{width:37px;height:37px}.admin-stat strong{font-size:23px}.admin-quick-grid{gap:8px}.admin-quick-grid a{padding:10px}.admin-nav a{padding:9px 11px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+
+<style>
+.admin-analytics{margin:24px 0 30px;scroll-margin-top:82px}
+.admin-analytics-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.admin-analytics-tools label{font-size:12px;color:#718477;font-weight:700}
+.admin-analytics-tools select{border:1px solid #d7e5da;border-radius:9px;padding:10px;background:#fff;color:#28523a}
+.admin-analytics-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.admin-analytics-card{min-width:0;background:#fff;border:1px solid #e2ece5;border-radius:15px;padding:18px;box-shadow:0 7px 22px #18372a08}
+.admin-analytics-card h3{margin:0;color:#244c35;font-size:15px}.admin-analytics-card>p{font-size:11px;color:#839187;margin:5px 0 14px}
+.admin-chart{display:grid;gap:11px;min-height:70px;align-content:start}
+.admin-chart-row{display:grid;grid-template-columns:minmax(80px,1fr) minmax(60px,2fr) 42px;gap:9px;align-items:center;font-size:11px;color:#54705d}
+.admin-chart-row strong{text-align:right;color:#315b43;font-size:11px}
+.admin-chart-track{height:9px;border-radius:20px;background:#edf4ef;overflow:hidden}
+.admin-chart-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#8cc9a0,#23845a)}
+.admin-chart-empty{color:#849188;font-size:12px;padding:12px 0}
+.admin-revision-summary{font-size:11px;color:#688071;margin-top:12px;padding:10px;border-radius:9px;background:#f3f8f4}
+@media(max-width:850px){.admin-analytics-grid{grid-template-columns:1fr}.analytics-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head><body>
+<header class="site-header"><div class="container header-inner"><a class="brand" href="/"><span class="brand-mark">K</span><span><b>KoupLab</b><small>Admin Dashboard</small></span></a><div class="admin-actions"><a href="/" class="text-link">View website</a><button id="logout">Logout</button></div></div></header>
+<main><section class="admin-top"><div class="container admin-hero-inner">
+<div><span class="eyebrow">KOUPLAB CONTROL CENTRE</span><h1>Good to see you, Admin <span class="admin-wave">✦</span></h1>
+<p class="muted">Your learning platform, content and student experience — all in one place.</p></div>
+<div class="admin-hero-side"><span class="admin-live-dot"></span><span>Workspace ready</span><small id="adminToday"></small></div>
+</div></section>
+<section class="container admin-wrap">
+<nav class="admin-nav" aria-label="Admin sections">
+<a href="#adminOverview" class="active">⌂ <span>Overview</span></a>
+<a href="#adminAnalytics">◫ <span>Analytics</span></a>
+<a href="#doubtManager">✉ <span>Student doubts</span></a>
+<a href="#notificationManager">♢ <span>Notifications</span></a>
+<a href="#contentStructure">▦ <span>Content</span></a>
+<a href="#studyMaterials">▤ <span>Study material</span></a>
+<a href="#newsManager">◷ <span>Current affairs</span></a>
+<a href="#questionBankManager">☷ <span>Question bank</span></a>
+<a href="#testManager">✓ <span>Tests & live tests</span></a>
+</nav>
+<div id="message" class="notice" role="status">Loading your content…</div>
+<section class="admin-overview" id="adminOverview">
+<div class="admin-section-heading"><div><span class="eyebrow">AT A GLANCE</span><h2>Your platform snapshot</h2><p>Keep your content fresh and your exam preparation experience organised.</p></div><a class="admin-view-site" href="/" target="_blank" rel="noopener">↗ View public website</a></div>
+<div class="admin-stat-grid">
+<article class="admin-stat"><span class="admin-stat-icon">▦</span><div><small>Subjects</small><strong id="statSubjects">—</strong><em>Learning areas</em></div></article>
+<article class="admin-stat"><span class="admin-stat-icon">▤</span><div><small>Chapters</small><strong id="statChapters">—</strong><em>Organised units</em></div></article>
+<article class="admin-stat"><span class="admin-stat-icon">✎</span><div><small>Topics</small><strong id="statTopics">—</strong><em>Study topics</em></div></article>
+<article class="admin-stat"><span class="admin-stat-icon">✓</span><div><small>Tests</small><strong id="statTests">—</strong><em>Practice & PYQs</em></div></article>
+</div>
+<div class="admin-quick-grid">
+<a href="#contentStructure"><span>＋</span><b>Build content</b><small>Subjects, chapters & topics</small></a>
+<a href="#studyMaterials"><span>▤</span><b>Add study material</b><small>Notes, videos & PDFs</small></a>
+<a href="#newsManager"><span>◷</span><b>Publish current affairs</b><small>Share exam-focused updates</small></a>
+<a href="#testManager"><span>✓</span><b>Create a test</b><small>Questions, tests & live schedules</small></a>
+</div>
+</section>
+
+<section class="admin-analytics" id="adminAnalytics">
+<div class="admin-section-heading"><div><span class="eyebrow">PLATFORM INTELLIGENCE</span><h2>Admin analytics</h2><p>Understand student growth, learning activity and test performance.</p></div>
+<div class="admin-analytics-tools"><label for="analyticsPeriod">Period</label><select id="analyticsPeriod"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select><button type="button" class="admin-view-site" id="exportAnalytics">↓ Export CSV</button></div></div>
+<div class="admin-stat-grid analytics-stat-grid">
+<article class="admin-stat"><span class="admin-stat-icon">♙</span><div><small>Total students</small><strong id="analyticsStudents">—</strong><em>Registered accounts</em></div></article>
+<article class="admin-stat"><span class="admin-stat-icon">＋</span><div><small>New students</small><strong id="analyticsNewStudents">—</strong><em>Selected period</em></div></article>
+<article class="admin-stat"><span class="admin-stat-icon">✓</span><div><small>Completed tests</small><strong id="analyticsTests">—</strong><em>Selected period</em></div></article>
+<article class="admin-stat"><span class="admin-stat-icon">◉</span><div><small>Active learners</small><strong id="analyticsActive">—</strong><em>Logged learning activity</em></div></article>
+</div>
+<div class="admin-analytics-grid">
+<article class="admin-analytics-card"><h3>Student registrations</h3><p>Daily registrations in selected period</p><div id="registrationChart" class="admin-chart"><span class="muted">Loading analytics…</span></div></article>
+<article class="admin-analytics-card"><h3>Subject performance</h3><p>Average score across completed tests</p><div id="subjectAnalytics" class="admin-chart"><span class="muted">Loading analytics…</span></div></article>
+<article class="admin-analytics-card"><h3>Popular tests</h3><p>Most attempted tests in selected period</p><div id="popularTests" class="admin-chart"><span class="muted">Loading analytics…</span></div></article>
+<article class="admin-analytics-card"><h3>Learning activity</h3><p>Activity recorded by students</p><div id="activityAnalytics" class="admin-chart"><span class="muted">Loading analytics…</span></div><div class="admin-revision-summary" id="revisionAnalytics"></div></article>
+</div><p id="adminAnalyticsError" class="muted" role="status"></p>
+</section>
+<div class="manage-grid" id="contentStructure">
+<section class="panel"><h2 id="subjectHeading">Add subject</h2><form id="subjectForm">
+<input type="hidden" id="subjectId"><div class="field"><label for="subjectName">Subject name</label><input id="subjectName" required maxlength="100" placeholder="e.g. Mathematics"></div>
+<div class="field"><label for="subjectSlug">URL slug</label><input id="subjectSlug" required maxlength="120" placeholder="e.g. mathematics"></div>
+<div class="field"><label for="subjectDescription">Description</label><textarea id="subjectDescription" placeholder="Short subject description"></textarea></div>
+<div class="form-row"><div class="field"><label for="subjectIcon">Icon name</label><input id="subjectIcon" value="book-open"></div><div class="field"><label for="subjectOrder">Display order</label><input id="subjectOrder" type="number" value="0"></div></div>
+<button class="btn primary" type="submit">Save subject</button> <button class="btn" type="button" onclick="resetSubject()">Clear</button></form><div class="list" id="subjectsList"></div></section>
+<section class="panel"><h2 id="chapterHeading">Add chapter</h2><form id="chapterForm"><input type="hidden" id="chapterId">
+<div class="field"><label for="chapterSubject">Parent subject</label><select id="chapterSubject" required></select></div>
+<div class="field"><label for="chapterTitle">Chapter title</label><input id="chapterTitle" required maxlength="180" placeholder="e.g. Computer Fundamentals"></div>
+<div class="field"><label for="chapterOrder">Display order</label><input id="chapterOrder" type="number" value="0"></div>
+<button class="btn primary" type="submit">Save chapter</button> <button class="btn" type="button" onclick="resetChapter()">Clear</button></form><div class="list" id="chaptersList"></div></section>
+<section class="panel"><h2 id="topicHeading">Add topic</h2><form id="topicForm"><input type="hidden" id="topicId">
+<div class="field"><label for="topicChapter">Parent chapter</label><select id="topicChapter" required></select></div>
+<div class="field"><label for="topicTitle">Topic title</label><input id="topicTitle" required maxlength="180" placeholder="e.g. Generations of Computer"></div>
+<div class="field"><label for="topicNotes">Notes URL (optional)</label><input id="topicNotes" type="url" placeholder="https://..."></div>
+<div class="field"><label for="topicYoutube">YouTube URL (optional)</label><input id="topicYoutube" type="url" placeholder="https://www.youtube.com/..."></div>
+<div class="field"><label for="topicOrder">Display order</label><input id="topicOrder" type="number" value="0"></div>
+<button class="btn primary" type="submit">Save topic</button> <button class="btn" type="button" onclick="resetTopic()">Clear</button></form><div class="list" id="topicsList"></div></section>
+</div>
+<section class="panel admin-section" style="margin-top:18px" id="studyMaterials"><h2 id="noteHeading">Study Material Manager</h2><p class="muted">Create online notes, attach a YouTube lesson, upload a PDF, and publish material on a topic page.</p>
+<form id="noteForm"><input type="hidden" id="noteId">
+<div class="form-row"><div class="field"><label for="noteTopic">Topic</label><select id="noteTopic" required></select></div><div class="field"><label for="noteTitle">Material title</label><input id="noteTitle" required maxlength="180" placeholder="e.g. Generations of Computer — Visual Notes"></div></div>
+<div class="field"><label for="noteContent">Online notes (plain text)</label><textarea id="noteContent" style="min-height:180px" placeholder="Write explanations, examples and exam points here..."></textarea></div>
+<div class="form-row"><div class="field"><label for="noteYoutube">YouTube lesson URL (optional)</label><input id="noteYoutube" type="url" placeholder="https://www.youtube.com/watch?v=..."></div><div class="field"><label for="notePdf">PDF file (optional; no application size limit)</label><input id="notePdf" type="file" accept="application/pdf,.pdf"></div></div>
+<div class="field"><label><input id="notePublished" type="checkbox" style="width:auto"> Publish this material for students</label></div>
+<button class="btn primary" type="submit">Save material</button> <button class="btn" type="button" onclick="resetNote()">Clear</button>
+</form><div class="list" id="notesList"></div></section>
+
+<section class="panel admin-section" style="margin-top:18px" id="newsManager">
+<h2>Current Affairs & Daily News Manager</h2>
+<p class="muted">Create, edit, publish or unpublish exam-focused updates. Published items appear on the homepage and Current Affairs page.</p>
+<div class="manage-grid">
+  <section class="panel">
+    <h3 id="newsHeading">Add current affairs update</h3>
+    <form id="newsForm">
+      <input type="hidden" id="newsId">
+      <div class="field"><label for="newsTitle">Headline</label><input id="newsTitle" required maxlength="220" placeholder="Enter a clear news headline"></div>
+      <div class="form-row">
+        <div class="field"><label for="newsCategory">Category</label><select id="newsCategory"><option>National</option><option>International</option><option>Economy</option><option>Science & Technology</option><option>Sports</option><option>Appointments</option><option>Environment</option><option>Government Schemes</option><option>Daily News</option><option>Exam Current Affairs</option></select></div>
+        <div class="field"><label for="newsDate">Published date</label><input id="newsDate" type="date"></div>
+      </div>
+      <div class="field"><label for="newsSummary">Short explanation / exam notes</label><textarea id="newsSummary" maxlength="3000" rows="4" placeholder="Summarize the update and why it matters for exams."></textarea></div>
+      <div class="field"><label for="newsSource">Source URL (optional)</label><input id="newsSource" type="url" maxlength="1000" placeholder="https://..."></div>
+      <div class="field"><label><input id="newsPublished" type="checkbox" style="width:auto"> Publish this update for students</label></div>
+      <button class="btn primary" type="submit">Save update</button> <button class="btn" type="button" id="clearNews">Clear</button>
+    </form>
+  </section>
+  <section class="panel">
+    <h3>Publishing guide</h3>
+    <p class="muted">Use a concise headline, a short factual summary and a reliable source. Keep draft updates unpublished until reviewed.</p>
+    <div class="content-panel"><b>Suggested categories</b><p class="muted">National · International · Economy · Science & Technology · Sports · Appointments · Environment · Government Schemes</p></div>
+    <div class="content-panel"><b>Publishing behaviour</b><p class="muted">Drafts stay in the admin panel. Published updates are visible through the existing public news API.</p></div>
+  </section>
+</div>
+<h3>Saved news & current affairs</h3><div class="list" id="newsListAdmin"><p class="muted">Loading news…</p></div>
+</section>
+
+<section class="panel admin-section" style="margin-top:18px" id="questionBankManager">
+<h2>Independent Question Bank</h2>
+<p class="muted">Store reusable MCQs independently, organize them by subject, chapter and topic, then copy selected questions into an existing test.</p>
+<div class="manage-grid">
+<section class="panel"><h3 id="bankFormHeading">Add question to bank</h3><form id="bankForm"><input type="hidden" id="bankQuestionId">
+<div class="form-row"><div class="field"><label for="bankSubject">Subject</label><select id="bankSubject"><option value="">Select subject</option></select></div><div class="field"><label for="bankChapter">Chapter</label><select id="bankChapter"><option value="">Select chapter</option></select></div></div>
+<div class="field"><label for="bankTopic">Topic</label><select id="bankTopic"><option value="">Select topic</option></select></div>
+<div class="field"><label for="bankQuestionText">Question</label><textarea id="bankQuestionText" required maxlength="5000"></textarea></div>
+<div class="form-row"><div class="field"><label for="bankA">Option A</label><input id="bankA" required maxlength="1000"></div><div class="field"><label for="bankB">Option B</label><input id="bankB" required maxlength="1000"></div><div class="field"><label for="bankC">Option C</label><input id="bankC" required maxlength="1000"></div><div class="field"><label for="bankD">Option D</label><input id="bankD" required maxlength="1000"></div></div>
+<div class="form-row"><div class="field"><label for="bankCorrect">Correct answer</label><select id="bankCorrect"><option>A</option><option>B</option><option>C</option><option>D</option></select></div><div class="field"><label for="bankDifficulty">Difficulty</label><select id="bankDifficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option></select></div></div>
+<div class="field"><label for="bankExplanation">Explanation</label><textarea id="bankExplanation" maxlength="5000"></textarea></div>
+<div class="form-row"><div class="field"><label for="bankExamName">Exam name (optional)</label><input id="bankExamName" maxlength="120" placeholder="SSC CGL"></div><div class="field"><label for="bankExamYear">Exam year</label><input id="bankExamYear" type="number" min="1990" max="2100"></div></div>
+<div class="field"><label><input id="bankIsPyq" type="checkbox" style="width:auto"> Previous-year question (PYQ)</label></div>
+<button class="btn primary" type="submit">Save to question bank</button> <button class="btn" type="button" id="clearBankForm">Clear</button></form></section>
+<section class="panel"><h3>Find and reuse questions</h3>
+<div class="field"><label for="bankSearch">Search question or exam</label><input id="bankSearch" placeholder="Search..." /></div>
+<div class="form-row"><div class="field"><label for="bankFilterSubject">Subject filter</label><select id="bankFilterSubject"><option value="">All subjects</option></select></div><div class="field"><label for="bankFilterDifficulty">Difficulty</label><select id="bankFilterDifficulty"><option value="">All</option><option>Easy</option><option>Medium</option><option>Hard</option></select></div></div>
+<div class="field"><label><input type="checkbox" id="bankFilterPyq" style="width:auto"> PYQ only</label></div>
+<p class="muted">Select questions below, then choose a test in Test Management and use Add selected to test.</p>
+<div class="field"><label for="bankCsvFile">Import questions into bank (CSV)</label><input id="bankCsvFile" type="file" accept=".csv,text/csv"></div>
+<button class="btn" type="button" id="importBankCsv">Import CSV to bank</button>
+<button class="btn primary" type="button" id="attachBankQuestions">Add selected to selected test</button>
+<div class="list" id="bankQuestionsList"><p class="muted">Loading question bank…</p></div>
+</section></div></section>
+
+<section class="panel admin-section" style="margin-top:18px" id="testManager">
+<h2>Test Management System</h2>
+<p class="muted">Create topic-wise, chapter-wise and subject tests. Add MCQs, set correct answers and explanations, then publish for students.</p>
+<div class="manage-grid">
+  <section class="panel">
+    <h3 id="testHeading">Create test</h3>
+    <form id="testForm">
+      <input type="hidden" id="testId">
+      <div class="field"><label for="testTitle">Test title</label><input id="testTitle" required maxlength="180" placeholder="e.g. Computer Fundamentals – Practice Test 1"></div>
+      <div class="field"><label for="testDescription">Description</label><textarea id="testDescription" maxlength="2000" placeholder="Short instructions for students"></textarea></div>
+      <div class="field"><label for="testSubject">Subject (optional)</label><select id="testSubject"><option value="">All subjects</option></select></div>
+      <div class="field"><label for="testChapter">Chapter (optional)</label><select id="testChapter"><option value="">All chapters</option></select></div>
+      <div class="field"><label for="testTopic">Topic (optional)</label><select id="testTopic"><option value="">All topics</option></select></div>
+      <div class="form-row">
+        <div class="field"><label for="testDuration">Duration (minutes)</label><input id="testDuration" type="number" min="1" max="300" value="10" required></div>
+        <div class="field"><label for="testMarks">Marks per question</label><input id="testMarks" type="number" min="0.1" max="100" step="0.1" value="1" required></div>
+        <div class="field"><label for="testNegativeMarks">Negative marks per wrong answer</label><input id="testNegativeMarks" type="number" min="0" max="100" step="0.1" value="0"></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label for="testExamName">Exam name (for PYQ)</label><input id="testExamName" maxlength="120" placeholder="e.g. SSC CGL Tier 1"></div>
+        <div class="field"><label for="testExamYear">Exam year</label><input id="testExamYear" type="number" min="1990" max="2100" placeholder="e.g. 2024"></div>
+      </div>
+      <div class="field"><label><input id="testIsPyq" type="checkbox" style="width:auto"> Mark as Previous Year Question (PYQ) paper</label></div>
+      <div class="field"><label><input id="testPublished" type="checkbox" style="width:auto"> Publish test for students</label></div>
+      <button class="btn primary" type="submit">Save test</button> <button class="btn" type="button" id="clearTest">Clear</button>
+    </form>
+  </section>
+  <section class="panel">
+    <h3 id="questionHeading">Add MCQ question</h3>
+    <p class="muted">Select a test from the list, then add questions with four options.</p>
+    <form id="questionForm">
+      <input type="hidden" id="questionId">
+      <div class="field"><label for="questionTest">Test</label><select id="questionTest" required><option value="">Select a test</option></select></div>
+      <div class="field"><label for="questionText">Question</label><textarea id="questionText" required maxlength="5000" placeholder="Enter the question"></textarea></div>
+      <div class="form-row">
+        <div class="field"><label for="optionA">Option A</label><input id="optionA" required maxlength="1000"></div>
+        <div class="field"><label for="optionB">Option B</label><input id="optionB" required maxlength="1000"></div>
+        <div class="field"><label for="optionC">Option C</label><input id="optionC" required maxlength="1000"></div>
+        <div class="field"><label for="optionD">Option D</label><input id="optionD" required maxlength="1000"></div>
+      </div>
+      <div class="field"><label for="correctOption">Correct answer</label><select id="correctOption"><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select></div>
+      <div class="field"><label for="questionExplanation">Explanation (optional)</label><textarea id="questionExplanation" maxlength="5000" placeholder="Explain the correct answer"></textarea></div>
+      <div class="field"><label for="questionOrder">Question order</label><input id="questionOrder" type="number" value="0"></div>
+      <button class="btn primary" type="submit">Save question</button> <button class="btn" type="button" id="clearQuestion">Clear</button>
+    </form>
+  </section>
+</div>
+<section class="panel" style="margin-top:16px">
+  <h3>Bulk import questions from CSV</h3>
+  <p class="muted">Choose a test, then upload a CSV file using the provided column headings. Existing questions will be kept; imported questions are added to the selected test.</p>
+  <div class="form-row">
+    <div class="field"><label for="csvQuestionFile">CSV file</label><input id="csvQuestionFile" type="file" accept=".csv,text/csv"></div>
+    <div class="field"><label>Template</label><a class="btn" href="/static/question-import-template.csv" download>Download blank CSV template</a> <a class="btn" href="/static/question-import-sample.csv" download>Download sample CSV</a></div>
+  </div>
+  <button class="btn primary" type="button" id="importQuestionsCsv">Import questions</button>
+  <p class="muted" id="csvImportStatus" aria-live="polite">Maximum 500 questions per import. Required columns: question_text, option_a, option_b, option_c, option_d, correct_option.</p>
+</section>
+<h3>Created tests</h3><div class="list" id="testsList"><p class="muted">Loading tests…</p></div>
+<div class="content-panel"><h3 id="questionListHeading">Questions in selected test</h3><div class="list" id="questionsList"><p class="muted">Select a test to manage its questions.</p></div></div>
+<section class="content-panel" id="phase36LivePanel"><h3>Phase 3.6 · Live Test Scheduler</h3><p class="muted">Select a published test and set its joining window. Students can join only during this window, with one attempt per student.</p><div class="form-row"><div class="field"><label for="liveTestSelect">Test from Question Bank / Tests</label><select id="liveTestSelect"><option value="">Loading tests…</option></select></div><div class="field"><label for="liveStartAt">Joining opens</label><input id="liveStartAt" type="datetime-local"></div><div class="field"><label for="liveEndAt">Joining closes</label><input id="liveEndAt" type="datetime-local"></div></div><button class="btn primary" id="saveLiveTest" type="button">Schedule Live Test</button><p class="muted" id="liveScheduleStatus" aria-live="polite"></p><div class="list" id="liveTestsList">Loading live tests…</div></section>
+<div class="content-panel"><h3>Student attempt history</h3><p class="muted">Recent anonymous test attempts (latest 500).</p><div class="list" id="attemptsList"><p class="muted">Loading attempts…</p></div></div>
+</section>
+
+</section>
+<section class="admin-section" id="doubtManager">
+ <div class="section-heading"><div><span class="eyebrow">PHASE 3.10</span><h2>Student Doubt-Solving Centre</h2><p class="muted">Review student questions and publish answers.</p></div>
+ <select id="doubtStatusFilter"><option>All</option><option>Pending</option><option>Answered</option><option>Resolved</option></select></div>
+ <p id="adminDoubtMessage" class="muted" role="status"></p>
+ <div class="list" id="adminDoubtsList"><p class="muted">Loading student doubts…</p></div>
+</section>
+</main>
+<section class="panel" id="notificationManager" style="margin:22px 0">
+ <div class="admin-section-heading"><div><span class="eyebrow">PHASE 3.12 · STUDENT COMMUNICATION</span><h2>Student Notification Centre</h2><p>Send announcements and updates to all registered students.</p></div></div>
+ <div class="admin-stat-grid" style="margin:14px 0">
+  <article class="admin-stat"><div><small>Notifications sent</small><strong id="notificationSent">0</strong></div></article>
+  <article class="admin-stat"><div><small>Students reached</small><strong id="notificationReached">0</strong></div></article>
+  <article class="admin-stat"><div><small>Read</small><strong id="notificationRead">0</strong></div></article>
+  <article class="admin-stat"><div><small>Unread</small><strong id="notificationUnreadAdmin">0</strong></div></article>
+ </div>
+ <form id="notificationBroadcastForm">
+  <div class="form-row">
+   <div class="field"><label for="notificationCategory">Category</label><select id="notificationCategory"><option>Announcement</option><option>New test</option><option>Study material</option><option>General</option></select></div>
+   <div class="field"><label for="notificationTitle">Title</label><input id="notificationTitle" maxlength="120" required placeholder="e.g. New SSC practice test"></div>
+  </div>
+  <div class="field"><label for="notificationBody">Message</label><textarea id="notificationBody" maxlength="1500" required placeholder="Write the update for students…"></textarea></div>
+  <button class="btn primary" type="submit">Send to all students</button>
+  <p id="notificationAdminMessage" class="muted" role="status"></p>
+ </form>
+</section>
+<script src="/static/admin-dashboard.js"></script><script>
+(async()=>{const $=id=>document.getElementById(id);const call=async(url,opts={})=>{const r=await fetch(url,{credentials:'same-origin',headers:{'Content-Type':'application/json'},...opts});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.detail||'Request failed');return d};const fmt=x=>new Date(x*1000).toLocaleString();async function refresh(){try{const tests=await call('/api/admin/tests');$('liveTestSelect').innerHTML='<option value="">Choose a test</option>'+tests.filter(t=>t.is_published).map(t=>`<option value="${t.id}">${String(t.title).replace(/[<>&"]/g,'')}</option>`).join('');const live=await call('/api/admin/live-tests');$('liveTestsList').innerHTML=live.length?live.map(t=>`<div class="list-item"><b>${t.title}</b><p class="muted">${t.live_status} · ${fmt(t.live_start)} – ${fmt(t.live_end)} · ${t.submissions} submissions / ${t.attempts} attempts</p></div>`).join(''):'<p class="muted">No live tests scheduled yet.</p>'}catch(e){$('liveScheduleStatus').textContent=e.message}}$('saveLiveTest').onclick=async()=>{try{const id=$('liveTestSelect').value, start=new Date($('liveStartAt').value).getTime()/1000,end=new Date($('liveEndAt').value).getTime()/1000;if(!id||!Number.isFinite(start)||!Number.isFinite(end))throw Error('Choose a test and both date/time values.');await call('/api/admin/tests/'+id+'/live',{method:'PUT',body:JSON.stringify({live_start:start,live_end:end,live_status:'scheduled'})});$('liveScheduleStatus').textContent='Live test scheduled.';refresh()}catch(e){$('liveScheduleStatus').textContent=e.message}};refresh()})();
+</script><script>
+(()=>{const el=id=>document.getElementById(id);const set=(id,n)=>{if(el(id))el(id).textContent=String(n)};
+const date=el('adminToday');if(date)date.textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+function update(){set('statSubjects',document.querySelectorAll('#subjectsList .item').length);set('statChapters',document.querySelectorAll('#chaptersList .item').length);set('statTopics',document.querySelectorAll('#topicsList .item').length);set('statTests',document.querySelectorAll('#testsList .item').length)}
+['subjectsList','chaptersList','topicsList','testsList'].forEach(id=>{const node=el(id);if(node)new MutationObserver(update).observe(node,{childList:true,subtree:true})});update();
+const links=[...document.querySelectorAll('.admin-nav a')];const targets=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-20% 0px -65% 0px'});targets.forEach(t=>io.observe(t))}
+})();
+</script>
+<script>
+(()=> {
+ const $=id=>document.getElementById(id);
+ let latest=null;
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const bar=(label,value,max,suffix='')=>{const n=Number(value)||0,w=max>0?Math.max(0,Math.min(100,n/max*100)):0;return `<div class="admin-chart-row"><span title="${esc(label)}">${esc(label)}</span><div class="admin-chart-track"><div class="admin-chart-fill" style="width:${w}%"></div></div><strong>${n}${suffix}</strong></div>`};
+ async function load(){
+  const days=Number($('analyticsPeriod').value||30);$('adminAnalyticsError').textContent='';
+  try{
+   const r=await fetch(`/api/admin/analytics?days=${days}`,{credentials:'same-origin'});const d=await r.json().catch(()=>({}));
+   if(!r.ok)throw Error(d.detail||'Could not load admin analytics');
+   latest=d;const t=d.totals;
+   $('analyticsStudents').textContent=t.total_students??0;$('analyticsNewStudents').textContent=t.new_students??0;$('analyticsTests').textContent=t.completed_tests??0;$('analyticsActive').textContent=t.active_learners??t.active_test_takers??0;
+   const maxReg=Math.max(1,...d.registrations.map(x=>Number(x.count)||0));
+   $('registrationChart').innerHTML=d.registrations.length?d.registrations.map(x=>bar(x.day,x.count,maxReg)).join(''):'<div class="admin-chart-empty">No registrations in this period.</div>';
+   $('subjectAnalytics').innerHTML=d.subjects.length?d.subjects.map(x=>bar(x.subject,x.average_percentage,100,'%')).join(''):'<div class="admin-chart-empty">No completed test results in this period.</div>';
+   const maxTest=Math.max(1,...d.popular_tests.map(x=>Number(x.attempts)||0));
+   $('popularTests').innerHTML=d.popular_tests.length?d.popular_tests.map(x=>bar(x.title,x.attempts,maxTest)).join(''):'<div class="admin-chart-empty">No test attempts in this period.</div>';
+   const names={study_minutes:'Study minutes',questions:'Questions practised',lessons:'Lessons logged'};
+   $('activityAnalytics').innerHTML=d.activity.length?d.activity.map(x=>bar(names[x.activity_type]||x.activity_type,x.total,Math.max(1,...d.activity.map(y=>y.total)))).join(''):'<div class="admin-chart-empty">No learning activity logged in this period.</div>';
+   $('revisionAnalytics').textContent=`Revision centre: ${d.revision.reviewed} of ${d.revision.total} recorded questions marked reviewed.`;
+  }catch(e){$('adminAnalyticsError').textContent=e.message}
+ }
+ function csv(){
+  if(!latest)return;
+  const rows=[['Section','Name','Count','Average percentage']];
+  rows.push(['Summary','Total students',latest.totals.total_students,'']);
+  rows.push(['Summary','New students',latest.totals.new_students,'']);
+  rows.push(['Summary','Completed tests',latest.totals.completed_tests,'']);
+  latest.registrations.forEach(x=>rows.push(['Registrations',x.day,x.count,'']));
+  latest.subjects.forEach(x=>rows.push(['Subjects',x.subject,x.attempts,x.average_percentage]));
+  latest.popular_tests.forEach(x=>rows.push(['Popular tests',x.title,x.attempts,x.average_percentage]));
+  const content=rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+  const url=URL.createObjectURL(new Blob([content],{type:'text/csv;charset=utf-8;'}));const a=document.createElement('a');a.href=url;a.download='kouplab-admin-analytics.csv';a.click();URL.revokeObjectURL(url);
+ }
+ $('analyticsPeriod')?.addEventListener('change',load);$('exportAnalytics')?.addEventListener('click',csv);load();
+})();
+</script>
+
+<script>
+(()=> {
+ const $=id=>document.getElementById(id);
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ async function loadDoubts(){
+  const box=$('adminDoubtsList');if(!box)return;
+  $('adminDoubtMessage').textContent='';
+  try{
+   const r=await fetch('/api/admin/doubts?status='+encodeURIComponent($('doubtStatusFilter').value),{credentials:'same-origin'});
+   const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.detail||'Could not load doubts.');
+   box.innerHTML=d.length?d.map(x=>`<article class="list-item" style="display:block"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><b>#${x.id} · ${esc(x.student_name)} (${esc(x.student_email)})</b><p class="muted">${esc(x.subject)}${x.topic?' / '+esc(x.topic):''} · ${esc(x.created_at)}</p></div><b>${esc(x.status)}</b></div><p style="white-space:pre-wrap">${esc(x.question)}</p>${x.has_attachment?`<p><a href="/api/doubts/${x.id}/attachment" target="_blank" rel="noopener">View question image</a></p>`:''}<label>Answer<textarea id="doubtAnswer${x.id}" rows="4" style="width:100%;box-sizing:border-box;margin:8px 0;padding:10px;border:1px solid #d9e6dd;border-radius:9px">${esc(x.answer)}</textarea></label><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" onclick="saveKoupDoubt(${x.id},'Answered')">Save answer</button><button class="btn" onclick="saveKoupDoubt(${x.id},'Resolved')">Mark resolved</button></div></article>`).join(''):'<p class="muted">No doubts found for this filter.</p>';
+  }catch(e){$('adminDoubtMessage').textContent=e.message}
+ }
+ window.saveKoupDoubt=async(id,status)=>{
+  const answer=$('doubtAnswer'+id).value.trim();if(!answer){$('adminDoubtMessage').textContent='Please enter an answer first.';return}
+  try{const r=await fetch('/api/admin/doubts/'+id,{method:'PUT',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({answer,status})});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.detail||'Could not save answer.');$('adminDoubtMessage').textContent='Answer saved.';await loadDoubts()}catch(e){$('adminDoubtMessage').textContent=e.message}
+ };
+ $('doubtStatusFilter')?.addEventListener('change',loadDoubts);loadDoubts();
+})();
+</script>
+
+<section class="panel" id="performanceReportsAdmin" style="margin-top:18px">
+ <div class="section-head"><div><span class="eyebrow">PHASE 3.13</span><h2>Student Performance Reports</h2><p class="muted">Platform-wide completed-test performance.</p></div><button class="btn" type="button" id="refreshPerformanceReports">Refresh report</button></div>
+ <div class="stats-grid" style="margin:12px 0">
+  <article class="stat-card"><small>Completed attempts</small><strong id="adminReportAttempts">—</strong></article>
+  <article class="stat-card"><small>Students with attempts</small><strong id="adminReportStudents">—</strong></article>
+  <article class="stat-card"><small>Average percentage</small><strong id="adminReportAverage">—</strong></article>
+ </div>
+ <div class="grid-two">
+  <div><h3>Subject performance</h3><div id="adminReportSubjects" class="list"></div></div>
+  <div><h3>Topics needing attention</h3><div id="adminReportTopics" class="list"></div></div>
+ </div>
+ <p class="muted" id="adminReportMessage" role="status"></p>
+</section>
+
+<script>
+(()=>{
+ const $=id=>document.getElementById(id);
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ async function loadPerformanceReports(){
+  const msg=$('adminReportMessage');msg.textContent='Loading…';
+  try{
+   const r=await fetch('/api/admin/performance-reports',{credentials:'same-origin'});
+   const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.detail||'Could not load performance reports.');
+   const t=d.totals||{};$('adminReportAttempts').textContent=t.completed_attempts||0;
+   $('adminReportStudents').textContent=t.students_with_attempts||0;
+   $('adminReportAverage').textContent=Number(t.average_percentage||0).toFixed(1)+'%';
+   $('adminReportSubjects').innerHTML=(d.subjects||[]).map(x=>`<div class="list-item"><b>${esc(x.subject)}</b><span>${x.attempts} attempts · ${Number(x.average_percentage||0).toFixed(1)}%</span></div>`).join('')||'<p class="muted">No completed attempts yet.</p>';
+   $('adminReportTopics').innerHTML=(d.challenging_topics||[]).map(x=>`<div class="list-item"><b>${esc(x.topic)}</b><span>${esc(x.subject)} · ${Number(x.average_percentage||0).toFixed(1)}%</span></div>`).join('')||'<p class="muted">No topic data yet.</p>';
+   msg.textContent='Report updated.';
+  }catch(e){msg.textContent=e.message}
+ }
+ $('refreshPerformanceReports')?.addEventListener('click',loadPerformanceReports);loadPerformanceReports();
+})();
+</script>
+</body></html>

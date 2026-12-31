@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exam Readiness | KoupLab</title><link rel="stylesheet" href="/static/styles.css">
+<style>
+:root{--er-green:#176b49;--er-soft:#eff8f1;--er-border:#dcebe0}
+.er-wrap{max-width:1120px;margin:34px auto;padding:0 18px;color:#203b2b}
+.er-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.er-top h1{margin:5px 0;font-size:clamp(25px,4vw,36px)}.er-muted{color:#718176}
+.er-back{color:var(--er-green);font-weight:750;text-decoration:none}
+.er-hero{margin:22px 0;padding:25px;border-radius:22px;background:linear-gradient(125deg,#e9f7ed,#f8fcf8);border:1px solid var(--er-border)}
+.er-eyebrow{font-size:11px;letter-spacing:.12em;font-weight:850;color:#548066}
+.er-hero h2{font-size:22px;margin:8px 0}.er-hero p{max-width:720px;color:#5d7565;line-height:1.6;margin:0}
+.er-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:15px 0}
+.er-card,.er-panel{background:#fff;border:1px solid var(--er-border);border-radius:16px;padding:18px;box-shadow:0 8px 24px #174d3208}
+.er-card small{color:#728277}.er-card strong{display:block;font-size:27px;color:var(--er-green);margin:8px 0 2px}.er-card span{font-size:11px;color:#829087}
+.er-panel{margin:15px 0}.er-panel h2{font-size:18px;margin:0 0 14px}.er-band{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:15px;background:#f3faf5;border-radius:13px}
+.er-band strong{font-size:25px;color:var(--er-green)}.er-pill{display:inline-block;border-radius:30px;background:#e4f3e8;color:#176b49;padding:7px 11px;font-size:12px;font-weight:800}
+.er-bars{display:grid;gap:13px}.er-bar{display:grid;grid-template-columns:minmax(100px,190px) 1fr 55px;gap:10px;align-items:center;font-size:13px}.er-track{height:10px;background:#edf3ef;border-radius:20px;overflow:hidden}.er-fill{height:100%;background:linear-gradient(90deg,#18865a,#8bc9a4);border-radius:20px}
+.er-table-wrap{overflow:auto}.er-table{width:100%;border-collapse:collapse;font-size:13px;min-width:520px}.er-table th,.er-table td{text-align:left;padding:11px 8px;border-bottom:1px solid #edf1ee}.er-table th{color:#687b70}
+.er-note{font-size:12px;line-height:1.6;color:#6d7c71;background:#f7faf7;border-radius:12px;padding:13px}
+.er-loading,.er-empty{padding:22px;text-align:center;color:#718176;background:#f7faf7;border-radius:12px}
+.er-error{color:#a33b32}.er-actions{display:flex;gap:10px;flex-wrap:wrap}.er-btn{display:inline-block;padding:10px 15px;border:1px solid #cfe0d4;border-radius:24px;background:white;color:#176b49;font-weight:750;text-decoration:none;cursor:pointer}
+@media(max-width:760px){.er-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.er-hero{padding:19px}}
+@media(max-width:430px){.er-grid{gap:8px}.er-card{padding:13px}.er-card strong{font-size:22px}.er-bar{grid-template-columns:95px 1fr 45px}}
+</style></head>
+<body><header class="site-header"><div class="container header-inner"><a class="brand" href="/"><span class="brand-mark">K</span><span><b>KoupLab</b><small>Learn · Practice · Succeed</small></span></a><nav id="mainNav"><a href="/">Home</a><a href="/study">Study</a><a href="/tests">Free Tests</a><a href="/student/dashboard">My Dashboard</a></nav></div></header>
+<main class="er-wrap">
+<div class="er-top"><div><span class="er-eyebrow">PHASE 3.22 · PERFORMANCE INTELLIGENCE</span><h1>Exam Readiness Centre</h1><p class="er-muted">Understand your recent mock-test performance and plan your next steps.</p></div><a class="er-back" href="/student/dashboard">← Back to dashboard</a></div>
+<section class="er-hero"><span class="er-eyebrow">YOUR CURRENT PRACTICE SIGNAL</span><h2 id="level">Loading your readiness…</h2><p id="guidance">Analysing your completed tests.</p></section>
+<div class="er-grid">
+<div class="er-card"><small>Recent average</small><strong id="recent">—</strong><span>Up to last 5 tests</span></div>
+<div class="er-card"><small>Overall average</small><strong id="overall">—</strong><span>All completed tests</span></div>
+<div class="er-card"><small>Best score</small><strong id="best">—</strong><span>Personal best</span></div>
+<div class="er-card"><small>Completed tests</small><strong id="count">—</strong><span>Used in this analysis</span></div>
+</div>
+<section class="er-panel"><h2>Score planning band</h2><div id="band" class="er-band"><span class="er-muted">Waiting for results…</span></div><p class="er-note" id="method"></p></section>
+<section class="er-panel"><h2>Subject-wise performance</h2><div id="subjects" class="er-bars"><div class="er-loading">Loading subject analysis…</div></div></section>
+<section class="er-panel"><h2>Recent mock-test history</h2><div class="er-table-wrap"><table class="er-table"><thead><tr><th>Test</th><th>Subject</th><th>Score</th><th>Date</th></tr></thead><tbody id="history"><tr><td colspan="4">Loading…</td></tr></tbody></table></div></section>
+<section class="er-panel"><h2>Rank estimate</h2><p id="rank" class="er-note">Checking available comparison data…</p></section>
+<div class="er-actions"><a class="er-btn" href="/tests">Take a mock test</a><a class="er-btn" href="/static/practice-studio.html">Open Smart Practice</a><a class="er-btn" href="/static/smart-revision.html">Open Revision Centre</a></div>
+</main><script src="/static/exam-readiness.js"></script></body></html>

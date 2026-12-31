@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Free KoupLab online practice tests"><title>Free Online Tests | KoupLab</title>
+<link rel="stylesheet" href="/static/styles.css">
+<style>
+/* KoupLab Free Test Portal — visual refresh, existing test functionality retained */
+.tests-hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#0d3d2d 0%,#176b49 52%,#21865b 100%);color:#fff;padding:42px 0 38px}
+.tests-hero:before,.tests-hero:after{content:"";position:absolute;border:1px solid #ffffff22;border-radius:50%;pointer-events:none}
+.tests-hero:before{width:360px;height:360px;right:-70px;top:-190px}.tests-hero:after{width:250px;height:250px;right:70px;bottom:-190px}
+.tests-hero .container{position:relative;z-index:1}.tests-hero .breadcrumb,.tests-hero .breadcrumb a{color:#d6f3df}
+.tests-hero .eyebrow{color:#bcebc9}.tests-hero h1{font-size:clamp(32px,5vw,48px);letter-spacing:-.035em;margin:10px 0}
+.tests-hero p{max-width:650px;color:#e0f3e6;font-size:16px;line-height:1.65}
+.tests-hero-row{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.tests-hero-tag{display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff38;background:#ffffff12;padding:9px 13px;border-radius:30px;font-size:12px;font-weight:750;color:#edfff1}
+.tests-hero-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.tests-hero-stat{min-width:120px;padding:12px 15px;border:1px solid #ffffff28;background:#ffffff12;border-radius:13px;backdrop-filter:blur(8px)}
+.tests-hero-stat strong{display:block;font-size:21px;color:#fff}.tests-hero-stat span{font-size:11px;color:#d8f0df}
+.test-portal-content{padding-top:26px;padding-bottom:46px}
+.test-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0 22px;padding:15px;background:#f6faf7;border:1px solid #e0eee4;border-radius:16px}
+.test-toolbar label{font-size:12px;color:#365746}.test-toolbar select,.test-toolbar input{padding:11px 13px;border:1px solid #d4e4d9;border-radius:10px;background:#fff;font:inherit;max-width:190px;min-height:42px}
+.test-toolbar input:focus,.test-toolbar select:focus{outline:3px solid #d9f3e1;border-color:#258456}
+.test-toolbar .secondary-link{border:0;background:#176b49;color:#fff;padding:11px 17px;border-radius:10px;font-weight:750;cursor:pointer}
+.test-toolbar .muted{font-size:12px;margin-left:auto}
+.test-section-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin:8px 0 15px}
+.test-section-heading h2{font-size:22px;margin:0;color:#173d2b}.test-section-heading p{font-size:13px;color:#78877d;margin:5px 0 0}
+.test-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:17px}
+.test-item{position:relative;overflow:hidden;border:1px solid #e0ebe3;border-radius:17px;padding:20px;background:#fff;box-shadow:0 7px 22px #123d2408;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.test-item:before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,#176b49,#8acb9e)}
+.test-item:hover{transform:translateY(-4px);border-color:#b7d9c1;box-shadow:0 15px 32px #123d2415}
+.test-item h3{margin:10px 0 8px;color:#193d2b;font-size:18px;line-height:1.35}
+.test-item .eyebrow{display:inline-block;color:#176b49;background:#eaf6ed;border-radius:30px;padding:6px 9px;font-size:9px;font-weight:850;letter-spacing:.06em}
+.test-item .muted{color:#748278;font-size:12px;line-height:1.55}
+.test-meta{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0 18px;color:#4d6757;font-size:11px}
+.test-meta:before{content:"";display:none}
+.test-item .primary-link{width:100%;border:0;border-radius:10px;background:#176b49;color:#fff;padding:12px 15px;font-weight:800;cursor:pointer;transition:background .2s}
+.test-item .primary-link:hover{background:#0f5137}
+.history-panel{margin-top:42px;padding:22px;background:#f7faf8;border:1px solid #e2eee5;border-radius:18px}
+.history-panel h2{margin:0 0 16px;color:#193d2b}.history-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.history-list .test-item{box-shadow:none}.test-runner{max-width:950px;margin:20px auto;background:#fff;border:1px solid #e1eae4;border-radius:16px;padding:22px;box-shadow:0 12px 35px #123d240b}
+.runner-top{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #e5ece7;padding-bottom:14px}
+.timer{font-weight:800;color:#176b49;background:#eaf5ef;padding:9px 13px;border-radius:9px}
+.question-card{padding:20px 0;border-bottom:1px solid #edf1ee}.question-card h3{font-size:17px}
+.answer-option{display:flex;gap:10px;padding:11px;border:1px solid #e1eae4;border-radius:9px;margin:8px 0;cursor:pointer}
+.answer-option:has(input:checked){border-color:#176b49;background:#f0f8f3}
+.result-panel{background:#f0f8f3;border:1px solid #cfe4d5;padding:22px;border-radius:12px;margin-top:20px}
+.empty-state{padding:28px;text-align:center;background:#f7faf8;border:1px dashed #cbded0;border-radius:15px;color:#65796b}
+@media(max-width:600px){.test-runner{padding:15px}.runner-top{align-items:flex-start}.tests-hero{padding:30px 0}.test-toolbar>*{max-width:none!important;width:100%}.test-toolbar .muted{margin-left:0}.test-item{padding:17px}}
+@media(prefers-reduced-motion:reduce){.test-item{transition:none}}
+</style></head><body>
+<header class="site-header"><div class="container header-inner"><a class="brand" href="/"><span class="brand-mark">K</span><span><b>KoupLab</b><small>Learn · Practice · Succeed</small></span></a><button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button><nav id="mainNav" aria-label="Main navigation">
+    <a href="/" data-nav="home"><span class="nav-icon" aria-hidden="true">⌂</span><span>Home</span></a>
+    <a href="/study" data-nav="study"><span class="nav-icon" aria-hidden="true">▤</span><span>Study</span></a>
+    <a href="/tests" data-nav="tests"><span class="nav-icon" aria-hidden="true">☑</span><span>Free Tests</span></a>
+    <a href="/student" data-nav="student"><span class="nav-icon" aria-hidden="true">♙</span><span>Student</span></a>
+    <a href="/current-affairs" data-nav="current-affairs"><span class="nav-icon" aria-hidden="true">▣</span><span>Current Affairs</span></a>
+    <a href="/about" data-nav="about"><span class="nav-icon" aria-hidden="true">ⓘ</span><span>About</span></a>
+  </nav></div></header>
+<main><section class="tests-hero"><div class="container"><div class="breadcrumb"><a href="/">Home</a> / Free Tests</div><div class="tests-hero-row"><div><span class="tests-hero-tag">✦ FREE PRACTICE ZONE · KOUPLAB</span><h1>Practice. Improve. <span style="color:#bcebc9">Succeed.</span></h1><p>Prepare smarter with exam-focused mock tests, previous-year questions and instant performance feedback. Pick a test and take your next step.</p></div><div class="tests-hero-tag">✓ 100% Free Practice</div></div><div class="tests-hero-stats"><div class="tests-hero-stat"><strong>01</strong><span>Choose your exam</span></div><div class="tests-hero-stat"><strong>02</strong><span>Attempt questions</span></div><div class="tests-hero-stat"><strong>03</strong><span>Review your score</span></div></div></div></section>
+<section class="container page-content test-portal-content"><div id="testCatalog"><div class="loading">Loading available tests…</div></div><div id="testRunner"></div></section></main>
+<footer><div class="container footer-inner"><div><a class="brand footer-brand" href="/"><span class="brand-mark">K</span><span><b>KoupLab</b><small>Learn · Practice · Succeed</small></span></a><p>Free education for every aspirant.</p></div><div class="footer-links"><a href="/">Home</a><a href="/study">Study</a><a href="https://www.youtube.com/@KoupLab" target="_blank" rel="noopener">YouTube</a></div><small>© <span id="year"></span> KoupLab. All rights reserved.</small></div></footer>
+<script src="/static/tests.js"></script><script src="/static/admin-link.js"></script></body></html>
